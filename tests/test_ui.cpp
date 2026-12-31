@@ -326,7 +326,11 @@ private slots:
     void sessionButton()
     {
         press("copySession");
+#ifdef Q_OS_WIN
+        QCOMPARE(copied(), "cd /d D:\\Dev\\Clients\\Factory && claude --resume e0d4a7c3-5d27-4b1f-9c6e-1a2b3c4d5d27");
+#else
         QCOMPARE(copied(), "cd ~/Work/Dev/Clients/Factory && claude --resume e0d4a7c3-5d27-4b1f-9c6e-1a2b3c4d5d27");
+#endif
         shot("14b_copied");
         // Without a session the button leads to the place to save one.
         ui()->setProperty("projectId", id["watch"]);
