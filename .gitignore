@@ -1,0 +1,7 @@
+/build*/
+/dist/
+/.toolchain/
+.env
+*.user
+CMakeLists.txt.user*
+__pycache__/

@@ -1,0 +1,26 @@
+cmake_minimum_required(VERSION 3.21)
+project(Binark VERSION 1.0.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_AUTOMOC ON)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+    set(CMAKE_BUILD_TYPE Release)
+endif()
+
+option(BINARK_APP "Build the desktop client" ON)
+option(BINARK_TESTS "Build the tests" OFF)
+
+add_compile_definitions(BINARK_VERSION="${PROJECT_VERSION}" QT_NO_CAST_FROM_BYTEARRAY)
+if(NOT MSVC)
+    add_compile_options(-Wall -Wextra)
+endif()
+
+add_subdirectory(core)
+if(BINARK_APP)
+    add_subdirectory(app)
+endif()
+if(BINARK_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()

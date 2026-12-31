@@ -1,0 +1,45 @@
+{
+  "fonts": { "text": "Noto Sans", "mono": "Noto Sans Mono" },
+
+  "sizes": {
+    "label": 10, "tiny": 11, "small": 12, "normal": 13, "large": 14, "name": 15, "heading": 18, "title": 22, "hero": 26,
+    "radius": 8, "cardRadius": 10, "panelRadius": 14,
+    "quick": 140, "slide": 220
+  },
+
+  "colors": {
+    "bg":            ["#F2F5FB", "#0B1730"],
+    "grid":          ["#E3E9F5", "#12244A"],
+    "gridMajor":     ["#D5DFF0", "#18305C"],
+    "top":           ["#FFFFFF", "#0D1B38"],
+    "column":        ["#E8EDF6", "#0F2042"],
+    "card":          ["#FFFFFF", "#12264A"],
+    "field":         ["#F6F8FC", "#162C55"],
+    "hover":         ["#EDF1F8", "#1A3260"],
+    "selected":      ["#E3EBFD", "#1E3C74"],
+    "border":        ["#D7DEEA", "#223D70"],
+    "borderStrong":  ["#C3CDDF", "#2D4B85"],
+    "text":          ["#14213D", "#E6EEFF"],
+    "text2":         ["#4A5874", "#A3B6DA"],
+    "text3":         ["#73809A", "#7F94BC"],
+    "textInverse":        ["#FFFFFF", "#0B1730"],
+    "accentText":      ["#FFFFFF", "#FFFFFF"],
+    "accent":        ["#2963EA", "#4C86F5"],
+    "orange":        ["#EF5C11", "#F2742E"],
+    "ok":            ["#1E9E5A", "#35C27A"],
+    "danger":        ["#DC3B40", "#FF6369"],
+    "codeBg":        ["#0F1830", "#071023"],
+    "codeText":      ["#DCE6FF", "#DCE6FF"],
+    "header":        ["#14213D", "#071023"],
+    "shadow":        ["#2614213D", "#80000000"],
+    "veil":          ["#66071023", "#66071023"],
+    "veilSoft":      ["#38071023", "#38071023"],
+    "idea":          ["#7C4DEB", "#A585FF"],
+    "active":        ["#2963EA", "#5B92FF"],
+    "waiting":       ["#C98A00", "#F0B341"],
+    "archived":      ["#7A8394", "#8492AE"],
+    "task":          ["#5B6B8C", "#9FB2D6"],
+    "feedback":      ["#B27F00", "#F0B341"],
+    "upgrade":       ["#0F9C84", "#2FCFB2"]
+  }
+}
