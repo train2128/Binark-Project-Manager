@@ -7,14 +7,14 @@
   #error Pass /DAppVersion=x.y.z, as scripts\build-windows.ps1 does
 #endif
 #ifndef SourceDir
-  #error Pass /DSourceDir=<folder with binark-offline.exe>, as scripts\build-windows.ps1 does
+  #error Pass /DSourceDir=<folder with binark-project-manager.exe>, as scripts\build-windows.ps1 does
 #endif
 #ifndef OutputDir
   #define OutputDir "..\dist"
 #endif
 
-#define AppName "Binark Offline"
-#define SetupName "Binark-Offline-Setup-"
+#define AppName "Binark - Project Manager"
+#define SetupName "Binark-Project-Manager-Setup-"
 ; Never change the AppGuid: it is how every later installer finds this installation to update it.
 #define AppGuid "DFD40FE0-3A88-4C5E-AEF3-95FEBDB4CE22"
 
@@ -24,8 +24,8 @@ AppName={#AppName}
 AppVersion={#AppVersion}
 AppVerName={#AppName} {#AppVersion}
 AppPublisher=train2128
-AppPublisherURL=https://github.com/train2128/Binark-Offline
-AppSupportURL=https://github.com/train2128/Binark-Offline
+AppPublisherURL=https://github.com/train2128/Binark-Project-Manager
+AppSupportURL=https://github.com/train2128/Binark-Project-Manager
 VersionInfoVersion={#AppVersion}
 VersionInfoProductName={#AppName}
 DefaultDirName={autopf}\{#AppName}
@@ -35,7 +35,7 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 SetupIconFile=..\app\theme\images\binark.ico
-UninstallDisplayIcon={app}\binark-offline.exe
+UninstallDisplayIcon={app}\binark-project-manager.exe
 UninstallDisplayName={#AppName}
 WizardStyle=modern
 Compression=lzma2/max
@@ -63,12 +63,12 @@ Type: files; Name: "{app}\*.dll"
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{autoprograms}\{#AppName}"; Filename: "{app}\binark-offline.exe"
-Name: "{autodesktop}\{#AppName}"; Filename: "{app}\binark-offline.exe"; Tasks: desktopicon
+Name: "{autoprograms}\{#AppName}"; Filename: "{app}\binark-project-manager.exe"
+Name: "{autodesktop}\{#AppName}"; Filename: "{app}\binark-project-manager.exe"; Tasks: desktopicon
 
 [Run]
 ; As the person who started the installer, not as administrator, so the app uses their own data.
-Filename: "{app}\binark-offline.exe"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent runasoriginaluser
+Filename: "{app}\binark-project-manager.exe"; Description: "{cm:LaunchProgram,{#AppName}}"; Flags: nowait postinstall skipifsilent runasoriginaluser
 
 [Code]
 const
@@ -148,7 +148,7 @@ begin
     WizardForm.FinishedLabel.Caption := '{#AppName} has been updated to version {#AppVersion}.';
 end;
 
-// The uninstaller has no automatic way to close the app, so it ends this installation's own binark-offline.exe.
+// The uninstaller has no automatic way to close the app, so it ends this installation's own binark-project-manager.exe.
 function StopRunningApp(Ask: Boolean): Boolean;
 var
   Locator, Wmi, Found, Running: Variant;
@@ -157,7 +157,7 @@ var
 begin
   Result := True;
   try
-    Path := ExpandConstant('{app}\binark-offline.exe');
+    Path := ExpandConstant('{app}\binark-project-manager.exe');
     StringChangeEx(Path, '\', '\\', True);
     Locator := CreateOleObject('WbemScripting.SWbemLocator');
     Wmi := Locator.ConnectServer('.', 'root\CIMV2');

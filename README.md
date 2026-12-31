@@ -2,11 +2,11 @@
 
 <img src="Assets/logo_colored.png" width="96" alt="Binark logo">
 
-# Binark Offline
+# Binark - Project Manager
 
 **Plan projects, track their work, and keep notes and Claude Code sessions in one place, all on your own computer.**
 
-[![Release](https://img.shields.io/github/v/release/train2128/Binark-Offline?color=2563eb)](https://github.com/train2128/Binark-Offline/releases/latest)
+[![Release](https://img.shields.io/github/v/release/train2128/Binark-Project-Manager?color=2563eb)](https://github.com/train2128/Binark-Project-Manager/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-informational)
 ![Qt](https://img.shields.io/badge/Qt-6.9%2B-41cd52?logo=qt&logoColor=white)
@@ -52,15 +52,15 @@ There are no accounts and no servers, and nothing leaves your machine.
 
 ## Download
 
-Get the latest build from the [Releases page](https://github.com/train2128/Binark-Offline/releases/latest).
+Get the latest build from the [Releases page](https://github.com/train2128/Binark-Project-Manager/releases/latest).
 Every Linux package brings its own Qt, so nothing else needs to be installed.
 
 | System | File | How to install |
 |---|---|---|
-| Debian, Ubuntu, Mint, Pop!_OS | `binark-offline_<version>_amd64.deb` | `sudo apt install ./binark-offline_<version>_amd64.deb` |
-| Any Linux | `Binark-Offline-<version>-x86_64.AppImage` | `chmod +x Binark-Offline-*.AppImage` and run it |
-| Any Linux, no install | `binark-offline-<version>-linux-x86_64.tar.gz` | Unpack it and run `bin/binark-offline`. `./install.sh` adds it to your menu. |
-| Windows 10 and 11 | `Binark-Offline-Setup-<version>.exe` | Run the installer. It also updates an older version in place. |
+| Debian, Ubuntu, Mint, Pop!_OS | `binark-project-manager_<version>_amd64.deb` | `sudo apt install ./binark-project-manager_<version>_amd64.deb` |
+| Any Linux | `Binark-Project-Manager-<version>-x86_64.AppImage` | `chmod +x Binark-Project-Manager-*.AppImage` and run it |
+| Any Linux, no install | `binark-project-manager-<version>-linux-x86_64.tar.gz` | Unpack it and run `bin/binark-project-manager`. `./install.sh` adds it to your menu. |
+| Windows 10 and 11 | `Binark-Project-Manager-Setup-<version>.exe` | Run the installer. It also updates an older version in place. |
 
 The Linux builds need an x86-64 system with glibc 2.38 or newer (Debian 13, Ubuntu 24.04, Fedora 39 and later).
 
@@ -68,7 +68,7 @@ The Linux builds need an x86-64 system with glibc 2.38 or newer (Debian 13, Ubun
 
 | | Linux | Windows |
 |---|---|---|
-| Database and settings | `~/.local/share/binark-offline/` | `%LOCALAPPDATA%\binark-offline\` |
+| Database and settings | `~/.local/share/binark-project-manager/` | `%LOCALAPPDATA%\binark-project-manager\` |
 | Markdown folder for AI agents | `~/Binark/` | `%USERPROFILE%\Binark\` |
 
 Updating or uninstalling never touches either folder. To back up, copy them. To move the Markdown folder or switch it
@@ -102,7 +102,7 @@ or put `delete: yes` at the top of a note. If Binark was closed, it picks up the
 | `Ctrl Shift S` | Save a Claude session |
 | `Ctrl 1` `2` `3` | Board, Inbox, Sessions |
 | `Ctrl ,` | Settings |
-| `Ctrl Alt N` | Quick capture. On Windows this works from anywhere. On Linux, add a shortcut that runs `binark-offline --capture`. |
+| `Ctrl Alt N` | Quick capture. On Windows this works from anywhere. On Linux, add a shortcut that runs `binark-project-manager --capture`. |
 
 ## Building from source
 
@@ -112,7 +112,7 @@ Ninja and a C++20 compiler.
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_PREFIX_PATH=~/Qt/6.11.2/gcc_64
 cmake --build build
-./build/app/binark-offline
+./build/app/binark-project-manager
 ```
 
 Packages:
@@ -123,7 +123,7 @@ scripts/build-linux.py appimage     # or just one of: deb, appimage, tar
 ```
 
 ```powershell
-scripts\build-windows.ps1           # dist\Binark-Offline-Setup-<version>.exe (Qt MinGW kit and Inno Setup 6)
+scripts\build-windows.ps1           # dist\Binark-Project-Manager-Setup-<version>.exe (Qt MinGW kit and Inno Setup 6)
 ```
 
 Tests:
@@ -155,7 +155,7 @@ Binark is free and open source. If it saves you time, you can buy me a coffee:
 
 [!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)](https://buymeacoffee.com/cheriff)
 
-Bug reports and ideas are welcome in [Issues](https://github.com/train2128/Binark-Offline/issues).
+Bug reports and ideas are welcome in [Issues](https://github.com/train2128/Binark-Project-Manager/issues).
 
 ## License
 

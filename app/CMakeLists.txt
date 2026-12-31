@@ -29,7 +29,7 @@ endif()
 
 qt_add_executable(binark WIN32 src/main.cpp)
 target_link_libraries(binark PRIVATE binarkclient binarkclientplugin)
-set_target_properties(binark PROPERTIES OUTPUT_NAME binark-offline INSTALL_RPATH "$ORIGIN/../lib") # for packages that bring their own Qt
+set_target_properties(binark PROPERTIES OUTPUT_NAME binark-project-manager INSTALL_RPATH "$ORIGIN/../lib") # for packages that bring their own Qt
 if(WIN32)
     target_sources(binark PRIVATE binark.rc)
     target_include_directories(binark PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}) # windres looks for the icon here

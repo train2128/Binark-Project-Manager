@@ -1,16 +1,16 @@
 [Desktop Entry]
 Type=Application
-Name=Binark Offline
+Name=Binark - Project Manager
 GenericName=Project planner
 Comment=Plan projects, track work and keep notes, all on this computer
-Exec=binark-offline
-Icon=binark-offline
+Exec=binark-project-manager
+Icon=binark-project-manager
 Terminal=false
 Categories=Office;ProjectManagement;
 Keywords=projects;tasks;notes;kanban;claude;
-StartupWMClass=binark-offline
+StartupWMClass=binark-project-manager
 Actions=capture;
 
 [Desktop Action capture]
 Name=Quick capture
-Exec=binark-offline --capture
+Exec=binark-project-manager --capture

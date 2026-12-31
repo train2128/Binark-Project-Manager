@@ -30,7 +30,7 @@ public:
 
     static QString name() { return QStringLiteral("Binark"); }
     // The command, desktop entry and data folder.
-    static QString id() { return QStringLiteral("binark-offline"); }
+    static QString id() { return QStringLiteral("binark-project-manager"); }
     static QString filesFolder() { return QStringLiteral("Binark"); } // in the home folder, for AI agents
 
     static QString dataDir();

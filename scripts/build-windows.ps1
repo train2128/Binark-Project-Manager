@@ -1,5 +1,5 @@
 <#
-Builds the Windows installer on Windows: dist\Binark-Offline-Setup-<version>.exe
+Builds the Windows installer on Windows: dist\Binark-Project-Manager-Setup-<version>.exe
 
     scripts\build-windows.ps1
 
@@ -39,12 +39,12 @@ Assert-Ok 'The build'
 Write-Host "Collecting the app with its Qt files in $stage"
 if (Test-Path $stage) { Remove-Item $stage -Recurse -Force }
 New-Item -ItemType Directory $stage | Out-Null
-Copy-Item "$Build\app\binark-offline.exe" $stage
-strip "$stage\binark-offline.exe"
+Copy-Item "$Build\app\binark-project-manager.exe" $stage
+strip "$stage\binark-project-manager.exe"
 Assert-Ok 'strip'
 windeployqt --release --no-translations --compiler-runtime --qmldir "$root\app\ui" `
     --plugindir "$stage\plugins" --qml-deploy-dir "$stage\qml" --skip-plugin-types qmltooling,generic `
-    --exclude-plugins qsqlibase,qsqlmimer,qsqloci,qsqlodbc,qsqlpsql,qpdf,qcertonlybackend,qschannelbackend,qopensslbackend "$stage\binark-offline.exe" | Out-Null
+    --exclude-plugins qsqlibase,qsqlmimer,qsqloci,qsqlodbc,qsqlpsql,qpdf,qcertonlybackend,qschannelbackend,qopensslbackend "$stage\binark-project-manager.exe" | Out-Null
 Assert-Ok 'windeployqt'
 # Binark uses the Basic style only; the same styles are left out of the Linux packages.
 foreach ($style in 'Fusion', 'Imagine', 'Material', 'Universal', 'FluentWinUI3', 'Windows', 'macOS', 'iOS') {

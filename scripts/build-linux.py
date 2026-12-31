@@ -2,9 +2,9 @@
 """Builds the Linux packages in dist/:
 
     scripts/build-linux.py              all of them
-    scripts/build-linux.py deb          binark-offline_<version>_amd64.deb, for Debian and Ubuntu
-    scripts/build-linux.py appimage     Binark-Offline-<version>-x86_64.AppImage, for any distribution
-    scripts/build-linux.py tar          binark-offline-<version>-linux-x86_64.tar.gz, runs from any folder
+    scripts/build-linux.py deb          binark-project-manager_<version>_amd64.deb, for Debian and Ubuntu
+    scripts/build-linux.py appimage     Binark-Project-Manager-<version>-x86_64.AppImage, for any distribution
+    scripts/build-linux.py tar          binark-project-manager-<version>-linux-x86_64.tar.gz, runs from any folder
 
 Every package brings its own Qt, so it works where the system's Qt is older than 6.9.
 Needs Qt 6.9 or newer from qt.io (QT_HOST, default ~/Qt/6.11.2/gcc_64), CMake, Ninja and dpkg-dev.
@@ -13,7 +13,7 @@ The AppImage also needs appimagetool; it is downloaded to .toolchain/ the first 
 import json, os, re, shutil, subprocess, sys, tarfile, urllib.request
 from pathlib import Path
 
-APP, NAME = "binark-offline", "Binark Offline"
+APP, NAME = "binark-project-manager", "Binark - Project Manager"
 root = Path(__file__).resolve().parent.parent
 qt = Path(os.environ.get("QT_HOST", Path.home() / "Qt/6.11.2/gcc_64"))
 build = Path(os.environ.get("BINARK_BUILD", root / "build-linux"))
@@ -23,7 +23,7 @@ wanted = sys.argv[1:] or ["deb", "appimage", "tar"]
 if any(w not in ("deb", "appimage", "tar") for w in wanted):
     sys.exit(__doc__)
 
-DESCRIPTION = """Plan projects, track work and keep notes, offline
+DESCRIPTION = """Plan projects, track work and keep notes
  Binark keeps projects, tasks, bugs, notes, meetings, a canvas for
  sketches and saved Claude Code sessions in one place. Everything stays
  on this computer, and is also kept as a folder of Markdown files that
@@ -94,7 +94,7 @@ def stage():
     run("strip", "--strip-unneeded", *binaries(home))
     shutil.copy2(root / "LICENSE", home / "LICENSE")
     (home / "THIRD-PARTY.txt").write_text(
-        "Binark Offline includes Qt (https://www.qt.io), used under the GNU LGPL version 3,\n"
+        "Binark - Project Manager includes Qt (https://www.qt.io), used under the GNU LGPL version 3,\n"
         "and the Noto Sans fonts, used under the SIL Open Font License 1.1.\n")
     return home
 
@@ -125,7 +125,7 @@ def deb(home):
         d.mkdir(parents=True)
     (applications / f"{APP}.desktop").write_text(desktop_entry())
     shutil.copy2(root / "app/theme/images/icon.png", icons / f"{APP}.png")
-    (doc / "copyright").write_text(f"{NAME}\nhttps://github.com/train2128/Binark-Offline\n\n" + (root / "LICENSE").read_text() +
+    (doc / "copyright").write_text(f"{NAME}\nhttps://github.com/train2128/Binark-Project-Manager\n\n" + (root / "LICENSE").read_text() +
                                    "\nIncludes Qt (https://www.qt.io), used under the GNU LGPL version 3:\n"
                                    "/usr/share/common-licenses/LGPL-3\nIncludes the Noto Sans fonts, under the SIL Open Font License 1.1.\n")
 
@@ -150,7 +150,7 @@ Depends: {depends}
 Recommends: xdg-utils, xdg-desktop-portal
 Section: misc
 Priority: optional
-Homepage: https://github.com/train2128/Binark-Offline
+Homepage: https://github.com/train2128/Binark-Project-Manager
 Description: {DESCRIPTION}
 """)
     out = dist / f"{APP}_{version}_amd64.deb"
@@ -191,7 +191,7 @@ def appimage(home):
     (appdir / ".DirIcon").symlink_to(f"{APP}.png")
     (appdir / "AppRun").write_text(f'#!/bin/sh\nhere="$(dirname "$(readlink -f "$0")")"\nexec "$here/usr/bin/{APP}" "$@"\n')
     permissions(appdir, {usr / "bin" / APP, appdir / "AppRun"})
-    out = dist / f"Binark-Offline-{version}-x86_64.AppImage"
+    out = dist / f"Binark-Project-Manager-{version}-x86_64.AppImage"
     env = dict(os.environ, ARCH="x86_64", APPIMAGE_EXTRACT_AND_RUN="1")
     with open(build / "appimagetool.log", "w") as log:
         run(appimagetool(), "--no-appstream", appdir, out, env=env, stdout=log, stderr=subprocess.STDOUT)
