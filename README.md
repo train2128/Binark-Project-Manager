@@ -8,7 +8,8 @@
 
 [![Release](https://img.shields.io/github/v/release/train2128/Binark-Project-Manager?color=2563eb)](https://github.com/train2128/Binark-Project-Manager/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-![Platforms](https://img.shields.io/badge/platforms-Linux%20%7C%20Windows-informational)
+[![Windows](https://img.shields.io/badge/Windows-installer-0078D6?logo=windows&logoColor=white)](https://github.com/train2128/Binark-Project-Manager/releases/latest)
+[![Linux](https://img.shields.io/badge/Linux-deb%20%7C%20AppImage%20%7C%20tar.gz-1793D1?logo=linux&logoColor=white)](https://github.com/train2128/Binark-Project-Manager/releases/latest)
 ![Qt](https://img.shields.io/badge/Qt-6.9%2B-41cd52?logo=qt&logoColor=white)
 ![C++20](https://img.shields.io/badge/C%2B%2B-20-00599c?logo=cplusplus&logoColor=white)
 
@@ -53,7 +54,7 @@ There are no accounts and no servers, and nothing leaves your machine.
 ## Download
 
 Get the latest build from the [Releases page](https://github.com/train2128/Binark-Project-Manager/releases/latest).
-Every Linux package brings its own Qt, so nothing else needs to be installed.
+Every package brings its own Qt, so nothing else needs to be installed.
 
 | System | File | How to install |
 |---|---|---|
@@ -63,6 +64,10 @@ Every Linux package brings its own Qt, so nothing else needs to be installed.
 | Windows 10 and 11 | `Binark-Project-Manager-Setup-<version>.exe` | Run the installer. It also updates an older version in place. |
 
 The Linux builds need an x86-64 system with glibc 2.38 or newer (Debian 13, Ubuntu 24.04, Fedora 39 and later).
+
+The Windows installer needs 64-bit Windows 10 (version 1809 or newer) or Windows 11, and asks for administrator rights
+because it installs to Program Files. It isn't code-signed, so Windows SmartScreen may warn you the first time:
+click **More info → Run anyway**. You can check the download against `SHA256SUMS-windows.txt` on the Releases page.
 
 ## Where your data lives
 
